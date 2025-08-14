@@ -1,0 +1,514 @@
+:root {
+  --primary: #00f5d4;
+  --secondary: #00bbf9;
+  --accent: #f15bb5;
+  --bg-dark: #0f172a;
+  --bg-card: #1e293b;
+  --text-light: #f8fafc;
+  --text-muted: #94a3b8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: var(--bg-dark);
+  color: var(--text-light);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* HEADER */
+header {
+  text-align: center;
+  padding: 20px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  color: #000;
+  border-bottom: 2px solid var(--accent);
+}
+
+header h1 {
+  font-size: 1.9rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+header .subtitle {
+  font-size: 0.95rem;
+  color: #111;
+}
+
+/* CONTROL PANEL */
+#control-panel {
+  background: var(--bg-card);
+  padding: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  border-bottom: 1px solid var(--secondary);
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 160px;
+}
+
+.control-group label {
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  color: var(--text-light);
+}
+
+select, input[type="number"], #searchInput {
+  padding: 10px;
+  border-radius: 10px;
+  border: 2px solid var(--primary);
+  background: transparent;
+  color: var(--text-light);
+  outline: none;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+select:focus, input[type="number"]:focus, #searchInput:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 10px rgba(0, 245, 212, 0.3);
+}
+
+#searchInput {
+  min-width: 260px;
+}
+
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--accent);
+  margin-right: 8px;
+}
+
+#startBtn {
+  background: var(--accent);
+  border: none;
+  color: #000;
+  padding: 12px 20px;
+  font-size: 1rem;
+  border-radius: 12px;
+  cursor: pointer;
+  align-self: center;
+  transition: all 0.25s;
+  font-weight: 700;
+}
+
+#startBtn:hover {
+  background: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.control-search {
+  min-width: 280px;
+}
+
+/* CONTENT */
+main {
+  flex: 1;
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+#content-area {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 15px;
+}
+
+.kotoba-card {
+  background: var(--bg-card);
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--secondary);
+  transition: all 0.3s;
+}
+
+.kotoba-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 15px var(--primary);
+}
+
+.kotoba-word {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.kotoba-hiragana {
+  font-size: 1rem;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.kotoba-meaning {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.kotoba-form {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.kotoba-form b {
+  color: var(--primary);
+}
+
+/* HIGHLIGHT SOAL */
+.highlight-word {
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+/* QUIZ buttons */
+.quiz-option {
+  display: block;
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.06);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s;
+}
+
+.quiz-option:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.quiz-option.correct {
+  box-shadow: 0 0 12px rgba(0, 245, 212, 0.3);
+  background: linear-gradient(90deg, #00f5d4, #aaffff);
+  color: #000;
+}
+
+.quiz-option.wrong {
+  box-shadow: 0 0 12px rgba(241, 91, 181, 0.25);
+  background: linear-gradient(90deg, #f15bb5, #ff9ac7);
+  color: #fff;
+}
+
+/* Tombol Lanjutkan */
+.next-btn {
+  margin-top: 14px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  color: #000;
+  padding: 11px 26px;
+  border-radius: 12px;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.next-btn:hover {
+  filter: brightness(1.15);
+  transform: translateY(-2px);
+}
+
+/* Input & tombol futuristik (quiz ketik & search) */
+.futuristic-input {
+  width: 100%;
+  padding: 14px;
+  font-size: 1.15rem;
+  border-radius: 12px;
+  border: 2px solid var(--primary);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text-light);
+  outline: none;
+  margin: 12px 0;
+  transition: all 0.25s;
+}
+
+.futuristic-input:focus {
+  box-shadow: 0 0 14px var(--primary);
+  border-color: var(--accent);
+}
+
+.futuristic-btn {
+  background: linear-gradient(90deg, var(--accent), var(--primary));
+  border: none;
+  color: #000;
+  padding: 12px 26px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.futuristic-btn:hover {
+  filter: brightness(1.15);
+  transform: translateY(-2px);
+}
+
+.futuristic-btn.ghost {
+  background: transparent;
+  border: 2px solid var(--primary);
+  color: var(--text-light);
+}
+
+/* FEEDBACK */
+#feedback {
+  margin-top: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.correct-text {
+  color: var(--primary);
+}
+
+.wrong-text {
+  color: var(--accent);
+}
+
+/* Progress bar */
+#progress-wrapper {
+  width: 100%;
+  height: 10px;
+  background: #1e293b;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 16px 0 12px;
+  box-shadow: 0 0 10px var(--primary);
+}
+
+#progress-bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--primary), var(--accent), var(--secondary), var(--primary));
+  background-size: 300% 100%;
+  animation: neonFlow 3s linear infinite;
+  transition: width 0.4s;
+  box-shadow: 0 0 20px var(--primary);
+}
+
+@keyframes neonFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+/* Navigasi Flashcard */
+#flashcard-nav {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Flashcard */
+.flashcard-scene {
+  width: min(560px, 95%);
+  margin: 0 auto;
+  perspective: 1200px;
+}
+
+.flashcard {
+  width: 100%;
+  height: 320px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 20px;
+  border: 1px solid var(--secondary);
+  box-shadow: 0 0 18px rgba(0, 245, 212, 0.25);
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--bg-card), var(--bg-dark));
+}
+
+.flashcard.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard__face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 20px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.flashcard__face--front {
+  background: linear-gradient(135deg, var(--bg-card), var(--bg-dark));
+}
+
+.flashcard__face--front .kotoba-word {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 1rem;
+  text-shadow: 0 2px 10px rgba(0, 245, 212, 0.3);
+}
+
+.flashcard__face--front .kotoba-hiragana {
+  font-size: 1.5rem;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.flashcard__face--front .kotoba-meaning {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+}
+
+.flashcard__face--back {
+  background: linear-gradient(135deg, var(--bg-dark), var(--bg-card));
+  transform: rotateY(180deg);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.flashcard__face--back .kotoba-form {
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.flashcard__face--back .kotoba-form b {
+  color: var(--primary);
+  font-weight: 700;
+  min-width: 80px;
+  text-align: right;
+}
+
+/* Animasi fade */
+.fade-in {
+  animation: fadeIn 0.45s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 15px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  background: var(--bg-card);
+  border-top: 1px solid var(--secondary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  #control-panel {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .control-group {
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  #content-area {
+    grid-template-columns: 1fr;
+  }
+  
+  .flashcard-scene {
+    width: 95%;
+  }
+  
+  .flashcard {
+    height: 280px;
+  }
+  
+  .flashcard__face--front .kotoba-word {
+    font-size: 2rem;
+  }
+  
+  .flashcard__face--back .kotoba-form {
+    font-size: 1.2rem;
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .flashcard__face--back .kotoba-form b {
+    min-width: auto;
+    margin-bottom: 0.3rem;
+  }
+}
+
+/* Empty state */
+.empty {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  grid-column: 1 / -1;
+}
+
+/* Quiz header */
+.quiz-header {
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+.arti-muted {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-left: 8px;
+}
+
+/* Quiz summary */
+.quiz-summary {
+  text-align: center;
+  padding: 2rem;
+}
+
+.quiz-summary h2 {
+  margin-bottom: 1rem;
+  color: var(--primary);
+}
+
+.quiz-summary p {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+}
